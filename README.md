@@ -26,6 +26,16 @@
 
 ---
 
+## 📦 What it includes
+
+| | Area | What it does |
+|---|---|---|
+| 📥 | `install.sh`, `uninstall.sh` | Add and remove the marked block in `~/.bashrc`; running the installer again refreshes the path |
+| 🎨 | `bash/` | The prompt: `bashrc` is the loader (it skips itself if already loaded) and `prompt.sh` builds the icons, colours and layout on every command |
+| 🧪 | `test/` | `install.sh` installs, loads and uninstalls the prompt in a throwaway `HOME` and checks each step |
+
+---
+
 ## 🧭 How it works
 
 - **Plain Bash**, with no frameworks or external binaries. The branch is read straight
@@ -35,6 +45,16 @@
 - **Icons from a [Nerd Font](https://www.nerdfonts.com/).** Without one,
   `export USE_NERD_FONTS=false` above the block falls back to plain icons.
 - **Colours, icons and segments** are all in `bash/prompt.sh`.
+
+---
+
+## ⚙️ Configuration
+
+| | Setting | What it does |
+|---|---|---|
+| 🔤 | `USE_NERD_FONTS` | `true` by default. Set `USE_NERD_FONTS=false` above the block in `~/.bashrc` for plain icons |
+| 🪟 | Git Bash | The shell the prompt is made for |
+| 🅰️ | A [Nerd Font](https://www.nerdfonts.com/) | Needed for the arrow and branch icons unless `USE_NERD_FONTS=false` |
 
 ---
 
