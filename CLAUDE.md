@@ -5,7 +5,8 @@ A two-line prompt for Git Bash on Windows, installed as one marked block in `~/.
 
 `README.md` is the cover for visitors, laid out like every moilolon repo: *What this is*, *How
 it works*, *Getting started* and the shared footer, with no folder tree, long code or roadmap.
-The details below are for Claude.
+The details below are for Claude. `docs/plan.md` is the build plan: ground rules, shape, how a phase is proven and merged,
+spikes and phases (`.claude/rules/orchestration.md` has the roles and the process).
 
 ## Structure
 
