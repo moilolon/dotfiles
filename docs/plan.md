@@ -9,7 +9,8 @@ it. What is built is what `main` holds; this file is the plan for the rest.
 
 1. The repo writes one marked block in `~/.bashrc` and nothing else of the home folder;
    `install.sh` and `uninstall.sh` stay idempotent.
-2. Bash only, for Git Bash on Windows: nothing has to be installed to use it.
+2. Bash only, for Git Bash on Windows. The one thing it asks for is a Nerd Font for its icons,
+   and `USE_NERD_FONTS=false` falls back to plain ones (`README.md`).
 3. Git as `.claude/rules/git-workflow.md` says.
 
 ## 2. What the environment allows
@@ -19,6 +20,8 @@ A phase that finds one of these facts wrong, or a new one, corrects this list in
 - The prompt runs in Git Bash on Windows, and the checks run on `windows-latest` with Git Bash
   for that reason.
 - `~/.bashrc` belongs to whoever installs this: everything outside the marked block is theirs.
+- Whether the icons show depends on the font of the terminal, which the repo cannot check: a
+  capture taken with a Nerd Font says nothing about the plain fallback, and the other way round.
 
 ## 3. Shape
 
@@ -34,7 +37,8 @@ In this repo:
 
 - **Checks:** the job `checks` (`test/install.sh` and ShellCheck).
 - **Proof:** a capture of the prompt in a real Git Bash, inside a repository and outside one,
-  looked at by whoever took it.
+  with a Nerd Font and with `USE_NERD_FONTS=false` when the phase touches the icons, looked at
+  by whoever took it.
 - **Waits for the owner:** nothing beyond the common rule.
 
 ## 5. Spikes
