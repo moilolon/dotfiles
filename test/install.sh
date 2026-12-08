@@ -16,6 +16,10 @@ check() { # check <description> <command...>
 }
 # shellcheck disable=SC2329 # called through check
 lacks() { ! grep -qF "$1" <<< "$2"; }
+# No character from the private use areas, where patched fonts keep their glyphs (U+E000 to
+# U+F8FF and U+F0000 up): in UTF-8 those start with one of these three bytes.
+# shellcheck disable=SC2329 # called through check
+plain() { ! LC_ALL=C grep -q $'[\xee\xef\xf3]' <<< "$1"; }
 blocks() { grep -cF "$BEGIN_MARKER" "$HOME/.bashrc"; }
 # The PS1 an interactive shell gets in a folder: ~/.bashrc loaded, PROMPT_COMMAND run once.
 ps1_in() { (cd "$1" && bash -i -c 'eval "$PROMPT_COMMAND"; printf %s "$PS1"' 2>/dev/null); }
@@ -46,6 +50,11 @@ outside=$(ps1_in "$OUTSIDE")
 check "an interactive shell gets the prompt" grep -qF '└─' <<< "$inside"
 check "inside a repo the prompt has the git segment" grep -qF '48;5;110' <<< "$inside"
 check "outside a repo it does not" lacks '48;5;110' "$outside"
+
+no_font=$(USE_NERD_FONTS=false ps1_in "$REPO")
+check "by default the prompt uses the Nerd Font arrow" grep -qF $'\xee\x82\xb0' <<< "$inside"
+check "with USE_NERD_FONTS=false it needs no patched font" plain "$no_font"
+check "and still names the branch" grep -qF 'git: ' <<< "$no_font"
 
 bash "$REPO/uninstall.sh" >/dev/null
 check "uninstall.sh removes the block" test "$(blocks)" = 0
