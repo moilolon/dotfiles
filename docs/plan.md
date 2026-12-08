@@ -9,26 +9,26 @@ it. What is built is what `main` holds; this file is the plan for the rest.
 
 1. The repo writes one marked block in `~/.bashrc` and nothing else of the home folder;
    `install.sh` and `uninstall.sh` stay idempotent.
-2. Bash only, for Git Bash on Windows. The one thing it asks for is a Nerd Font for its icons,
-   and `USE_NERD_FONTS=false` falls back to plain ones (`README.md`).
+2. The prompt and its installer are Bash only, for Git Bash on Windows. The one thing the prompt
+   asks for is a Nerd Font for its icons, and `USE_NERD_FONTS=false` falls back to plain ones
+   (`README.md`).
 3. Git as `.claude/rules/git-workflow.md` says.
 
 ## 2. What the environment allows
 
 A phase that finds one of these facts wrong, or a new one, corrects this list in its pull request.
 
-- The prompt runs in Git Bash on Windows, and the checks run on `windows-latest` with Git Bash
-  for that reason.
+- The prompt runs in Git Bash on Windows; where the checks run for that reason is in `CLAUDE.md`,
+  *Structure*.
 - `~/.bashrc` belongs to whoever installs this: everything outside the marked block is theirs.
 - Whether the icons show depends on the font of the terminal, which the repo cannot check: a
   capture taken with a Nerd Font says nothing about the plain fallback, and the other way round.
 
 ## 3. Shape
 
-Where everything is: `CLAUDE.md`, *Structure*. A phase that adds a script adds it under `bash/`,
-its line in the loader (`bash/bashrc`) and its name in the ShellCheck line of `checks.yml`. The
-prompt is one file: a phase that rewrites `build_ps1()` in `bash/prompt.sh` says so in its
-**Files** and runs alone, and redraws the images if the look changes.
+Where everything is: `CLAUDE.md`, *Structure*. A phase that adds a script the prompt loads adds
+it under `bash/` and its line in the loader (`bash/bashrc`). The prompt is one file: a phase that
+rewrites `build_ps1()` in `bash/prompt.sh` says so in its **Files** and runs alone.
 
 ## 4. How a phase is proven and merged
 
