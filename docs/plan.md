@@ -26,9 +26,9 @@ A phase that finds one of these facts wrong, or a new one, corrects this list in
 
 ## 3. Shape
 
-Where everything is: `CLAUDE.md`, *Structure*. A phase that adds a script adds it under `bash/`
-and its line in the loader (`bash/bashrc`). The prompt is one file: a phase that rewrites
-`build_ps1()` in `bash/prompt.sh` says so in its **Files** and runs alone.
+Where everything is: `CLAUDE.md`, *Structure*. A phase that adds a script the prompt loads adds
+it under `bash/` and its line in the loader (`bash/bashrc`). The prompt is one file: a phase that
+rewrites `build_ps1()` in `bash/prompt.sh` says so in its **Files** and runs alone.
 
 ## 4. How a phase is proven and merged
 
