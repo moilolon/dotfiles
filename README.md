@@ -38,8 +38,9 @@
 
 ## 🧭 How it works
 
-- **Plain Bash**, with no frameworks or external binaries. The branch is read straight
-  from `.git/HEAD`, with no `git status` on every prompt.
+- **Plain Bash**, with no frameworks. The one program the prompt runs is `git rev-parse`, to
+  find the repo; the branch is then read straight from `.git/HEAD`, with no `git status` on
+  every prompt.
 - **One marked block in `~/.bashrc`.** The installer adds it and the uninstaller removes
   only that block; both can be run again at any time.
 - **Icons from a [Nerd Font](https://www.nerdfonts.com/).** Without one,

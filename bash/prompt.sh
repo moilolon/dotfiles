@@ -10,8 +10,9 @@ if [ "$USE_NERD_FONTS" = "true" ]; then
     ARROW=""
     GIT_ICON="󰘬"
 else
-    ARROW=""
-    GIT_ICON=""
+    # Nothing here needs a patched font: the colours alone separate the segments.
+    ARROW=""
+    GIT_ICON="git:"
 fi
 
 DIR_ICON="📂"
