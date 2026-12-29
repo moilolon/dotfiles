@@ -24,6 +24,16 @@ type(scope): description
 - A body only when the why is not obvious: a blank line, then lines wrapped at 72.
 - No `Co-Authored-By` or other attribution.
 
+## Pull requests
+
+- Title `type: Description`, squash-merged into `main` (GitHub appends `(#N)`), with the PR title
+  and body as the commit.
+- Body: *What changes*, *Why* and *How to check it*.
+- Assignee: `moilolon`. The labeler workflow adds it when a pull request is opened or reopened; it
+  skips Dependabot's, which come assigned from `dependabot.yml`.
+- Checks (`.github/workflows/checks.yml`, job `checks`), if the repo has them, must be green before
+  merging.
+
 ## Versions
 
 - The version lives in `package.json` (and, where they exist, in `package-lock.json`,
@@ -45,13 +55,3 @@ type(scope): description
 - Those two workflows, their script (`.github/scripts/release.mjs`), `.github/release.yml`, the
   labeler workflow and the common block of `.github/labeler.yml` come from workbench's templates:
   they are changed there, not here.
-
-## Pull requests
-
-- Title `type: Description`, squash-merged into `main` (GitHub appends `(#N)`), with the PR title
-  and body as the commit.
-- Body: *What changes*, *Why* and *How to check it*.
-- Assignee: `moilolon`. The labeler workflow adds it when a pull request is opened or reopened; it
-  skips Dependabot's, which come assigned from `dependabot.yml`.
-- Checks (`.github/workflows/checks.yml`, job `checks`), if the repo has them, must be green before
-  merging.
