@@ -1,5 +1,5 @@
-# Keeps the dependencies current: Dependabot opens the pull requests, and the repo's checks
-# (ShellCheck, and installing, loading and uninstalling the prompt) run on each of them.
+# Keeps the dependencies current: Dependabot opens the pull requests, and the repo's checks,
+# where it has them, say whether they are safe to merge.
 version: 2
 
 updates:
